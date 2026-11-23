@@ -31,7 +31,7 @@ if(length(rMAT_PARA_readLength) > 1) stop('sample has different read length, ple
 
 # detect the strandness setting from the strand.txt file in the project root folder
 libType=switch(system('bash -c "cat strand.txt"',intern=T),
-               '0' = "fr-unstranded", '1' = 'fr-firststrand', '2' = 'fr-secondstrand', '-1' = 'unknown')
+               '0' = "fr-unstranded", '1' = 'fr-secondstrand', '2' = 'fr-firststrand', '-1' = 'unknown')
 if(libType=='unknown') stop('rMATS libType is unknown!')
 
 # This is the number of threads used in each rMATS run

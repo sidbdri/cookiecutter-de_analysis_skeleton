@@ -41,6 +41,11 @@ sed 's/unknown_species/{{ s }}/' ./wgcna.R > wgcna_{{ s }}.R
 # remove the template
 rm ./diff_expr.R ./meta_data.R ./rMATS.R  ./diff_expr_tx.R ./wgcna.R
 
+# Only create PROJECT.md if missing, so a hand-written one survives a recreate
+echo "Create PROJECT.md if missing"
+[ -f PROJECT.md ] || cp PROJECT.template.md PROJECT.md
+rm PROJECT.template.md
+
 echo "Init git"
 git init
 mv gitignore .gitignore
